@@ -65,6 +65,22 @@ checked
 """)
         self.assertEqual(result, ["0", "7"])
 
+    def test_publish_and_cleanup_failures_remain_distinguishable(self):
+        result = self.run_fixture(r"""
+cleanup_stage() { return 9; }
+publish() (
+    trap 'rc=$?; if cleanup_stage; then cleanup_rc=0; else cleanup_rc=$?; fi
+          printf "cleanup:%s\n" "$cleanup_rc"
+          if (( rc != 0 )); then exit "$rc"; fi
+          exit "$cleanup_rc"' EXIT
+    return "$1"
+)
+for status in 7 0; do
+    if publish "$status"; then printf 'unexpected\n'; else printf 'publish:%s\n' "$?"; fi
+done
+""")
+        self.assertEqual(result, ["cleanup:9", "publish:7", "cleanup:9", "publish:9"])
+
     def test_early_consumer_exit_is_visible_in_pipeline_status(self):
         result = self.run_fixture(r"""
 set -o pipefail
