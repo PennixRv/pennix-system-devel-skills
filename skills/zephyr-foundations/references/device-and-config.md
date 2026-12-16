@@ -6,4 +6,4 @@
 - **工作项的交接和停止：** 找出哪些 ISR、线程或回调仍会提交或重新排队。核对取消接口是否等待当前处理函数结束、能从什么上下文调用；在停止新提交且确认最后一次使用后，再回收承载工作项或处理函数访问的资源。不要用某一时刻的忙闲状态证明释放安全。按目标版 [Zephyr 工作队列](https://docs.zephyrproject.org/latest/kernel/services/threads/workqueue.html)核对。
 - **运行与测试：** 针对目标域选择构建或测试。Twister 发现了用例、场景标为仅构建、由模拟器运行和由板卡运行是不同证据；未验证依赖或时序时不能外推。
 
-入口：[Zephyr Kconfig 值追踪](https://docs.zephyrproject.org/latest/build/kconfig/tracing.html)、[Devicetree 排错](https://docs.zephyrproject.org/latest/build/dts/troubleshooting.html)、[Twister 结果状态](https://docs.zephyrproject.org/latest/develop/test/twister_statuses.html)。打开后切到与目标一致的文档版本。
+入口：[Zephyr Kconfig 值追踪](https://docs.zephyrproject.org/latest/build/kconfig/tracing.html)、[Devicetree 排错](https://docs.zephyrproject.org/latest/build/dts/troubleshooting.html)、[Twister 结果状态](https://docs.zephyrproject.org/latest/develop/twister/twister_statuses.html)。打开后切到与目标一致的文档版本。
