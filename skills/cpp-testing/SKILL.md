@@ -13,3 +13,5 @@ description: 在已经使用 CMake、GoogleTest 和 CTest 的 C++ 项目设计�
 4. **核对检出价值。** 对正常、边界、故障与清理各给必要断言；被测行为确定时不靠重复重试判定。当前项目已有 sanitizer、覆盖率或故障注入才按任务使用。
 
 涉及进程、资源和持久状态失败时读[失败路径对照](references/failure-paths.md)。交叉发现选项按目标 CMake 版本查 [GoogleTest 模块](https://cmake.org/cmake/help/latest/module/GoogleTest.html)。
+
+使用 `PRE_TEST` 时，即使 `ctest -N` 也可能运行测试程序的发现入口并写生成记录。只读取证先看已有 CTest 注册和发现输出；需要触发发现时用已授权的隔离构建目录。
